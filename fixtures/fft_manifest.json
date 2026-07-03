@@ -1,0 +1,94 @@
+{
+  "grid": 32,
+  "tiles_x": 8,
+  "tex_w": 256,
+  "tex_h": 128,
+  "box_mpc_h": 250.0,
+  "a_test": 0.5,
+  "seed": 108,
+  "layout": "u = x + N*(z%Tx); v = y + N*(z//Tx)",
+  "fft": "stockham radix-2 gather, unscaled; 1/N^3 folded in green",
+  "butterfly": "t=c%s; e=(c//s)*(s//2)+(t%(s//2)); out[c]=in[e]+W*in[e+N/2]; W=exp(sign*2pi*i*t/s)",
+  "fixtures": [
+    {
+      "tag": "f00_delta_ic",
+      "file": "f00_delta_ic.npy",
+      "shape": [
+        32,
+        32,
+        32
+      ],
+      "rel_tol": 0.0001,
+      "note": "cic density contrast at z=50; deposit target"
+    },
+    {
+      "tag": "f01_packed",
+      "file": "f01_packed.npy",
+      "shape": [
+        128,
+        256,
+        2
+      ],
+      "rel_tol": 1e-06,
+      "note": "field packed to tiled texture (re, im planes)"
+    },
+    {
+      "tag": "f02_xpass_s2",
+      "file": "f02_xpass_s2.npy",
+      "shape": [
+        128,
+        256,
+        2
+      ],
+      "rel_tol": 1e-05,
+      "note": "one stockham butterfly: axis 0, s=2, forward"
+    },
+    {
+      "tag": "f03_fft_fwd",
+      "file": "f03_fft_fwd.npy",
+      "shape": [
+        32,
+        32,
+        32,
+        2
+      ],
+      "rel_tol": 1.7104979840984081e-06,
+      "note": "full forward transform, all axes, natural order"
+    },
+    {
+      "tag": "f04_phi",
+      "file": "f04_phi.npy",
+      "shape": [
+        32,
+        32,
+        32
+      ],
+      "rel_tol": 0.0005,
+      "note": "potential at a=0.5 via texture path"
+    },
+    {
+      "tag": "f05_pos_in",
+      "file": "f05_pos_in.npy",
+      "shape": [
+        1024,
+        3
+      ],
+      "rel_tol": 0.0,
+      "note": "particle positions for stage f05"
+    },
+    {
+      "tag": "f05_acc_out",
+      "file": "f05_acc_out.npy",
+      "shape": [
+        1024,
+        3
+      ],
+      "rel_tol": 0.001,
+      "note": "cic->fft->poisson->grad->cic acceleration; in f05_pos_in.npy"
+    }
+  ],
+  "self_check": {
+    "force_rel_vs_validator": 7.021367427942066e-16,
+    "fft_float32_rel": 1.4209959681968164e-07
+  }
+}
