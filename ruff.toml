@@ -1,0 +1,16 @@
+# the loom — ruff config.
+#
+# the validator and the stockham reference are authoritative, validated
+# ground truth (CLAUDE.md: "the validator is truth", "the reference wins").
+# they are written in a deliberate, compact scientific-python style — paired
+# array setup on one line, grouped stdlib imports. we lint for real defects,
+# not for that intentional style, so the linter stays signal instead of noise.
+
+target-version = "py311"
+line-length = 79
+
+[lint]
+# E401 multiple imports on one line   (e.g. `import json, os`)
+# E702 multiple statements (semicolon) (e.g. `d = np.zeros(16); d[0] = 1.0`)
+# E741 ambiguous single-letter name    (math code uses k, l, i as indices)
+ignore = ["E401", "E702", "E741"]

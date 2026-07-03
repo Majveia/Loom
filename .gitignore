@@ -1,0 +1,13 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+
+# validator scratch / generated reports (regenerated from source)
+validator/report.txt
+validator/stockham_report.txt
+
+# os
+.DS_Store

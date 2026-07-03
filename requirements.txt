@@ -1,0 +1,3 @@
+# the loom — python dependencies for the CPU validator + fft reference.
+# js/webgl owns the piece; python owns the ground truth. numpy is all it needs.
+numpy>=1.24
